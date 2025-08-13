@@ -1,0 +1,123 @@
+// leitor de qr code
+const qrcode = require('qrcode-terminal');
+const { Client, Buttons, List, MessageMedia } = require('whatsapp-web.js'); // Mudança Buttons
+const client = new Client();
+// serviço de leitura do qr code
+client.on('qr', qr => {
+    qrcode.generate(qr, {small: true});
+});
+// apos isso ele diz que foi tudo certo
+client.on('ready', () => {
+    console.log('Tudo certo! WhatsApp conectado.');
+});
+// E inicializa tudo 
+client.initialize();
+
+const delay = ms => new Promise(res => setTimeout(res, ms)); // Função que usamos para criar o delay entre uma ação e outra
+
+// Funil
+
+client.on('message', async msg => {
+
+    if (msg.body.match(/(menu|Menu|dia|tarde|noite|oi|Oi|Olá|olá|ola|Ola)/i) && msg.from.endsWith('@c.us')) {
+
+        const chat = await msg.getChat();
+
+        await delay(3000); //delay de 3 segundos
+        await chat.sendStateTyping(); // Simulando Digitação
+        await delay(3000); //Delay de 3000 milisegundos mais conhecido como 3 segundos
+        const contact = await msg.getContact(); //Pegando o contato
+        const name = contact.pushname; //Pegando o nome do contato
+        await client.sendMessage(msg.from,'Olá! '+ name.split(" ")[0] + 'Sou o assistente virtual da empresa DELICIAS EM DOBRO. Como posso ajudá-lo hoje? Por favor, digite uma das opções abaixo:\n\n1 - Cardápio de marmitas \n2 - Cardapio de Bolo de pote\n3 - Bolos\n4 - Tortas doces'); //Primeira mensagem de texto
+        await delay(3000); //delay de 3 segundos
+        await chat.sendStateTyping(); // Simulando Digitação
+        await delay(5000); //Delay de 5 segundos
+    
+        
+    }
+
+
+
+
+    if (msg.body !== null && msg.body === '1' && msg.from.endsWith('@c.us')) {
+        const chat = await msg.getChat();
+
+
+        await delay(3000); //delay de 3 segundos
+        await chat.sendStateTyping(); // Simulando Digitação
+        await delay(3000);
+        await client.sendMessage(msg.from, 'Temos em nosso cardapio marmitas de \n250g - valor: 16,00\n350g - valor: 18,00\n 500g - valor: 21,00');
+
+        await delay(3000); //delay de 3 segundos
+        await chat.sendStateTyping(); // Simulando Digitação
+        await delay(3000);
+        await client.sendMessage(msg.from, 'As proteinas disponiveis são:\nFrango desfiado\nStrogonoff de frango\nCarne moida\nCarne de panela com batata\nFrango xadrez\nIscas de carne');
+
+        await delay(3000); //delay de 3 segundos
+        await chat.sendStateTyping(); // Simulando Digitação
+        await delay(3000);
+        await client.sendMessage(msg.from, 'E os nossos acompanhamentos:\nPurê de batata\nLegumes\nMacarrão');
+        await delay(10000); //delay de 10 segundos
+        await chat.sendStateTyping(); // Simulando Digitação
+        await client.sendMessage(msg.from, 'Após realizar o seu pedido aguarde que um de nossos atendentes irá finalizar o pedido.\nMuito obrigado pela preferencia :)');
+       // await client.sendMessage(msg.from, 'Link para cadastro: https://site.com');
+
+
+    }
+
+    if (msg.body !== null && msg.body === '2' && msg.from.endsWith('@c.us')) {
+        const chat = await msg.getChat();
+
+
+        await delay(3000); //Delay de 3000 milisegundos mais conhecido como 3 segundos
+        await chat.sendStateTyping(); // Simulando Digitação
+        await delay(3000);
+        await client.sendMessage(msg.from, 'Bolos de potes:\n - Ninho c/ morango\n - Kinder\n - Chocolate\n - Choco Ninho\n - Abacaxi c/ doce de leite\n - Chocolate c/ morango\n - Maracujá c/ ninho');
+        await client.sendMessage(msg.from, 'No Valor de R$ 13,00');
+        await delay(10000); //delay de 10 segundos
+        await chat.sendStateTyping(); // Simulando Digitação
+        await delay(3000);
+        await client.sendMessage(msg.from, 'Aguarde um de nossos atendentes para finalizar a compra');
+    }
+
+    if (msg.body !== null && msg.body === '3' && msg.from.endsWith('@c.us')) {
+        const chat = await msg.getChat();
+
+
+        await delay(3000); //Delay de 3000 milisegundos mais conhecido como 3 segundos
+        await chat.sendStateTyping(); // Simulando Digitação
+        await delay(3000);
+        await client.sendMessage(msg.from, 'Bolos:  \n - Prestígio');
+         await client.sendMessage(msg.from, 'Valor: R$ 15,00');
+        await delay(5000); //delay de 6 segundos
+        await chat.sendStateTyping(); // Simulando Digitação
+        await delay(3000);
+        await client.sendMessage(msg.from, 'Aguarde um de nossos atendentes para finalizar a compra');
+
+    }
+
+    if (msg.body !== null && msg.body === '4' && msg.from.endsWith('@c.us')) {
+        const chat = await msg.getChat();
+
+        await delay(3000); //Delay de 3000 milisegundos mais conhecido como 3 segundos
+        await chat.sendStateTyping(); // Simulando Digitação
+        await delay(3000);
+        await client.sendMessage(msg.from, 'Tortas:  \n - Cookie');
+        await client.sendMessage(msg.from, 'Valor: R$16,00');
+        await delay(3000); //delay de 3 segundos
+        await chat.sendStateTyping(); // Simulando Digitação
+        await delay(3000);
+        await client.sendMessage(msg.from, 'Aguarde um de nossos atendentes para finalizar a compra');
+
+
+    }
+
+   
+
+
+
+
+
+
+
+});
